@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Note | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <article class="card form-card">
+        <p class="eyebrow">Student Notes</p>
+        <h2>Delete Study Note</h2>
+        <p>Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            <div class="action-row">
+                <button type="submit" class="secondary-button danger">Delete Note</button>
+                <a class="secondary-button" href="{% url 'portal:notes' %}">Go Back</a>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}

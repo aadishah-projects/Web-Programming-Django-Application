@@ -1,0 +1,498 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{ifthen}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{15pt}
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Django ConceptLab Portal}
+\fancyhead[R]{Django Lab Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]
+  {\bfseries\LARGE}
+  {\chaptername\ \thechapter}
+  {10pt}
+  {\LARGE}
+
+\titleformat{\section}
+  {\bfseries\Large}
+  {\thesection}
+  {0.5em}
+  {}
+
+\titleformat{\subsection}
+  {\bfseries\large}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\lstdefinestyle{mystyle}{
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    tabsize=4,
+    captionpos=b
+}
+\lstset{style=mystyle}
+
+\newcommand{\insertimage}[3][]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{\detokenize{#2}}{%
+        \includegraphics[#1]{\detokenize{#2}}%
+    }{%
+        \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering\textbf{Image not found}\par\texttt{#2}}}%
+    }%
+    \caption{#3}
+\end{figure}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\LARGE\bfseries DJANGO LAB REPORT\par}
+    \vspace{0.8cm}
+    {\Large Django ConceptLab Portal\par}
+    \vspace{1.6cm}
+
+    \begin{tabular}{>{\bfseries}p{5cm}p{8cm}}
+        Project Title: & Django ConceptLab Portal \\
+        Project Type: & Django requirement demonstrator for lab submission \\
+        Submitted By: & Aditya Kumar Shah \\
+        Roll No.: & 080BCT011 \\
+        Course Title: & Web Framework / Django Lab \\
+        Semester: & ____________________ \\
+        Submitted To: & ____________________ \\
+        Institution: & ____________________ \\
+        Submission Date: & 2026-04-06 \\
+    \end{tabular}
+
+    \vfill
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This report presents the design and implementation of \textbf{Django ConceptLab Portal}, a Django application built to directly match the teacher's requirement list for the lab. The project demonstrates handling requests and responses, form data handling with sessions, routing, middleware, templating, database integration, relational versus NoSQL-style data, CRUD operations, ORM usage, authentication, authorization, cookies, and middleware for logging, error handling, and security.
+
+The application was personalized for \textbf{Aditya Kumar Shah} but intentionally structured in a more academic and requirement-focused style than the reference project. The interface, course data, screenshots, and report content were all organized to make the relationship between the teacher's instruction and the implemented features very clear.
+
+\chapter{Brief Description of the Project}
+\section{Project Idea}
+\textbf{Django ConceptLab Portal} is a compact academic portal created as a single integrated project to demonstrate multiple Django concepts in one place. Instead of building separate mini programs, the project combines them into a dashboard-driven system where each page and module represents part of the required syllabus.
+
+\section{Main Modules}
+\begin{itemize}
+    \item Dashboard for requests, responses, sessions, cookies, and live ORM output.
+    \item Preferences form for form handling, session storage, and cookie storage.
+    \item Course management module for CRUD and relational database operations.
+    \item Student note module for authenticated CRUD operations.
+    \item Database concepts page for relational vs NoSQL-style explanation.
+    \item Authentication module using Django login and logout.
+    \item Middleware module for request audit logging, custom error handling, and security headers.
+\end{itemize}
+
+\section{Why This Project Matches the Teacher Requirement}
+The teacher required one Django application that illustrates:
+\begin{itemize}
+    \item Handling Requests \& Responses
+    \item Form Data Handling \& Sessions
+    \item Routing, Middleware, Templating Concepts
+    \item Database Integration: Relational vs NoSQL, CRUD Operations, ORM Concept
+    \item Authentication \& Authorization: Cookies, Sessions
+    \item Middleware for Logging, Error Handling, and Security
+\end{itemize}
+
+This project maps each item above to a visible module, route, view, model, or middleware class so that the implementation is easy to explain during submission or viva.
+
+\chapter{Objectives}
+\begin{enumerate}[label=\arabic*.]
+    \item To demonstrate how Django receives requests and returns HTML or JSON responses.
+    \item To process user input using Django forms.
+    \item To store state using sessions and cookies.
+    \item To configure project-level and app-level routing.
+    \item To use template inheritance and reusable HTML layouts.
+    \item To integrate SQLite using Django ORM.
+    \item To perform Create, Read, Update, and Delete operations.
+    \item To compare relational models with NoSQL-style flexible JSON data.
+    \item To implement authentication and authorization.
+    \item To demonstrate middleware for logging, error handling, and security.
+\end{enumerate}
+
+\chapter{Requirement Mapping}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+\textbf{Teacher Requirement} & \textbf{How It Is Demonstrated in the Project} \\
+\midrule
+Handling Requests \& Responses & The dashboard view returns HTML and the \texttt{/api/status/} route returns JSON using \texttt{JsonResponse}. \\
+Form Data Handling \& Sessions & Preference form saves selected department and display name in session. \\
+Routing, Middleware, Templating Concepts & The project uses \texttt{conceptlab/urls.py}, \texttt{portal/urls.py}, template inheritance, and three custom middleware classes. \\
+Database Integration & SQLite is used as the relational database and accessed through Django ORM. \\
+Relational vs NoSQL & Foreign-key based models are combined with \texttt{JSONField} in \texttt{Course}, \texttt{StudentNote}, and \texttt{VisitLog}. \\
+CRUD Operations & Course CRUD and student note CRUD are implemented with class-based views. \\
+ORM Concept & The project uses \texttt{filter}, \texttt{select\_related}, \texttt{prefetch\_related}, \texttt{annotate}, and \texttt{get\_or\_create}. \\
+Authentication \& Authorization & Django login/logout, session-based authentication, faculty permissions, and note ownership checks are used. \\
+Cookies \& Sessions & Theme and last visit are stored in cookies, while visit count and preferences are stored in sessions. \\
+Logging, Error Handling, and Security & Custom middleware logs requests, shows a friendly error page, and adds security headers. \\
+\bottomrule
+\end{longtable}
+
+\chapter{MVC / MVT Architecture of the Project}
+\section{Django MVT Explanation}
+Django follows the \textbf{MVT (Model View Template)} pattern, which is similar to the traditional \textbf{MVC (Model View Controller)} architecture.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{5cm}}
+\toprule
+\textbf{MVC Part} & \textbf{Django MVT Part} & \textbf{Used In This Project} \\
+\midrule
+Model & Model & \texttt{Department}, \texttt{Course}, \texttt{Enrollment}, \texttt{StudentNote}, \texttt{VisitLog} \\
+View & Template & \texttt{base.html}, \texttt{home.html}, \texttt{concepts.html}, \texttt{login.html} \\
+Controller & URL Dispatcher + Views & \texttt{conceptlab/urls.py}, \texttt{portal/urls.py}, and Django views \\
+Business Logic & Views & \texttt{home()}, \texttt{set\_preferences()}, \texttt{status\_api()}, CRUD views \\
+\bottomrule
+\end{longtable}
+
+\section{Request Flow}
+\begin{verbatim}
+Browser Request
+    |
+    v
+conceptlab/urls.py
+    |
+    v
+portal/urls.py
+    |
+    v
+portal/views.py
+    |
+    +--> form validation
+    +--> session and cookie handling
+    +--> ORM queries
+    |
+    v
+Template Rendering / JSON Response
+    |
+    v
+Custom Middleware
+    |
+    v
+Final Response to Browser
+\end{verbatim}
+
+\chapter{Database Design}
+\section{Major Models}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5cm} >{\raggedright\arraybackslash}p{9cm}}
+\toprule
+\textbf{Model} & \textbf{Description} \\
+\midrule
+\texttt{Department} & Stores department information used for relational grouping. \\
+\texttt{Course} & Stores course details and links each course to a department. \\
+\texttt{Enrollment} & Connects a student user and a course. \\
+\texttt{StudentNote} & Stores user-specific notes linked to a course. \\
+\texttt{VisitLog} & Stores request log records created by middleware. \\
+\bottomrule
+\end{longtable}
+
+\section{Relational vs NoSQL-Style Comparison}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5cm} >{\raggedright\arraybackslash}p{9cm}}
+\toprule
+\textbf{Relational Example} & \textbf{NoSQL-style Example} \\
+\midrule
+\texttt{Course.department} foreign key & \texttt{Course.tags} JSONField \\
+\texttt{Enrollment.student} and \texttt{Enrollment.course} & \texttt{StudentNote.extra\_data} JSONField \\
+\texttt{StudentNote.course} foreign key & \texttt{VisitLog.metadata} JSONField \\
+\bottomrule
+\end{longtable}
+
+\chapter{Major Source Code Components}
+\section{Models (\texttt{portal/models.py})}
+\begin{lstlisting}[language=Python]
+class Department(models.Model):
+    name = models.CharField(max_length=100)
+    code = models.CharField(max_length=10, unique=True)
+    description = models.TextField()
+
+
+class Course(models.Model):
+    department = models.ForeignKey(Department, on_delete=models.CASCADE, related_name="courses")
+    title = models.CharField(max_length=120)
+    code = models.CharField(max_length=20, unique=True)
+    description = models.TextField()
+    credits = models.PositiveSmallIntegerField(default=3)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    tags = models.JSONField(default=list, blank=True)
+
+
+class VisitLog(models.Model):
+    method = models.CharField(max_length=10)
+    path = models.CharField(max_length=255)
+    username = models.CharField(max_length=150, blank=True)
+    status_code = models.PositiveSmallIntegerField(default=200)
+    duration_ms = models.FloatField(default=0)
+    metadata = models.JSONField(default=dict, blank=True)
+\end{lstlisting}
+
+\section{Forms (\texttt{portal/forms.py})}
+\begin{lstlisting}[language=Python]
+class PreferenceForm(forms.Form):
+    favorite_department = forms.ModelChoiceField(queryset=Department.objects.none(), required=False)
+    theme = forms.ChoiceField(choices=THEME_CHOICES)
+    dashboard_name = forms.CharField(max_length=50, required=False)
+
+
+class CourseForm(forms.ModelForm):
+    tags_csv = forms.CharField(required=False, label="Flexible Tags")
+
+
+class StudentNoteForm(forms.ModelForm):
+    study_mode = forms.ChoiceField(choices=STUDY_MODE_CHOICES, required=False)
+\end{lstlisting}
+
+\section{Views (\texttt{portal/views.py})}
+\begin{lstlisting}[language=Python]
+def home(request):
+    request.session["visit_count"] = request.session.get("visit_count", 0) + 1
+    selected_department_code = request.session.get("favorite_department", "")
+    selected_department = Department.objects.filter(code=selected_department_code).first()
+
+    courses = (
+        Course.objects.select_related("department", "created_by")
+        .annotate(enrollment_total=Count("enrollments"))
+        .order_by("department__name", "code")
+    )
+
+    context = {
+        "visit_count": request.session["visit_count"],
+        "courses": courses,
+        "recent_logs": VisitLog.objects.all()[:5],
+    }
+    response = render(request, "portal/home.html", context)
+    response.set_cookie("theme", request.COOKIES.get("theme", "classic"))
+    return response
+
+
+def status_api(request):
+    return JsonResponse({
+        "message": "Request handled successfully",
+        "authenticated": request.user.is_authenticated,
+        "visit_count": request.session.get("visit_count", 0),
+    })
+\end{lstlisting}
+
+\section{URL Configuration (\texttt{conceptlab/urls.py} and \texttt{portal/urls.py})}
+\begin{lstlisting}[language=Python]
+# conceptlab/urls.py
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("login/", auth_views.LoginView.as_view(template_name="registration/login.html"), name="login"),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("", include("portal.urls")),
+]
+
+# portal/urls.py
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("preferences/", views.set_preferences, name="set_preferences"),
+    path("api/status/", views.status_api, name="status_api"),
+    path("concepts/database/", views.database_concepts, name="database_concepts"),
+    path("courses/<int:pk>/enroll/", views.enroll_course, name="course_enroll"),
+    path("cause-error/", views.trigger_error, name="cause_error"),
+]
+\end{lstlisting}
+
+\section{Middleware (\texttt{portal/middleware.py})}
+\begin{lstlisting}[language=Python]
+class RequestAuditMiddleware:
+    def __call__(self, request):
+        started = time.perf_counter()
+        response = self.get_response(request)
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        VisitLog.objects.create(
+            method=request.method,
+            path=request.path,
+            username=username,
+            status_code=getattr(response, "status_code", 200),
+            duration_ms=duration_ms,
+        )
+        return response
+
+
+class FriendlyExceptionMiddleware:
+    def __call__(self, request):
+        try:
+            return self.get_response(request)
+        except Exception as exception:
+            return render(request, "portal/error.html", {"error_message": str(exception)}, status=500)
+
+
+class SecurityHeadersMiddleware:
+    def __call__(self, request):
+        response = self.get_response(request)
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Referrer-Policy"] = "same-origin"
+        return response
+\end{lstlisting}
+
+\section{Important Settings (\texttt{conceptlab/settings.py})}
+\begin{lstlisting}[language=Python]
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "portal",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "portal.middleware.RequestAuditMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "portal.middleware.FriendlyExceptionMiddleware",
+    "portal.middleware.SecurityHeadersMiddleware",
+]
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "portal:home"
+SESSION_SAVE_EVERY_REQUEST = True
+\end{lstlisting}
+
+\chapter{Explanation of Major Features}
+\section{Handling Requests and Responses}
+The dashboard view receives a request from the browser, updates session values, reads cookies, runs ORM queries, and renders an HTML template. The \texttt{/api/status/} route returns a JSON response to demonstrate non-HTML output.
+
+\section{Form Data Handling and Sessions}
+The preference form accepts user data and stores department preference and display name in session. These values persist across requests and change what the dashboard displays.
+
+\section{Cookies}
+Theme preference and last dashboard visit are stored in cookies. This demonstrates lightweight client-side state alongside server-side sessions.
+
+\section{Routing, Middleware, and Templates}
+The application uses project-level and app-level URL routing. Templates use inheritance so that \texttt{base.html} provides the shared structure for dashboard, notes, login, concepts, and error pages. Middleware handles request logging, error pages, and security-related headers.
+
+\section{CRUD and ORM}
+\begin{itemize}
+    \item Faculty can create, update, and delete course records.
+    \item Students can create, update, and delete only their own notes.
+    \item ORM methods such as \texttt{select\_related}, \texttt{prefetch\_related}, \texttt{annotate}, and \texttt{get\_or\_create} are used.
+\end{itemize}
+
+\section{Authentication and Authorization}
+Authentication is provided through Django's built-in login and logout views. Authorization is implemented through permission-based access for course CRUD and ownership checks for notes.
+
+\chapter{Output Screenshots}
+The following screenshots were captured from the running application.
+
+\insertimage[width=0.9\textwidth]{docs/screenshots/dashboard.png}{Dashboard page showing the requirement-focused layout, session values, cookies, and course data.}
+\insertimage[width=0.9\textwidth]{docs/screenshots/database_concepts.png}{Database concepts page showing relational design and JSONField-based flexible metadata.}
+\insertimage[width=0.9\textwidth]{docs/screenshots/login.png}{Login page demonstrating authentication and session-based access.}
+\insertimage[width=0.9\textwidth]{docs/screenshots/error_page.png}{Friendly error page rendered through custom error-handling middleware.}
+
+\chapter{Testing and Verification}
+\section{Commands Used}
+\begin{lstlisting}[language=bash]
+python manage.py check
+python manage.py makemigrations
+python manage.py migrate
+python manage.py seed_lab_data
+python manage.py test
+python manage.py runserver
+\end{lstlisting}
+
+\section{Verification Results}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5cm} >{\raggedright\arraybackslash}p{8cm}}
+\toprule
+\textbf{Verification Item} & \textbf{Result} \\
+\midrule
+Django system check & Passed \\
+Database migration & Passed \\
+Seed command & Passed \\
+Automated tests & 5 tests passed \\
+Dashboard screenshot & Captured successfully \\
+Database concepts screenshot & Captured successfully \\
+Login screenshot & Captured successfully \\
+Error page screenshot & Captured successfully \\
+\bottomrule
+\end{longtable}
+
+\chapter{GitHub Repository Link}
+\textbf{Repository Link:} \url{https://github.com/aadishah-projects/Web-Programming-Django-Application.git}
+
+\section{Suggested Git Commands}
+\begin{lstlisting}[language=bash]
+git init
+git add .
+git commit -m "Add Django ConceptLab Portal lab project"
+git branch -M main
+git remote add origin https://github.com/aadishah-projects/Web-Programming-Django-Application.git
+git push -u origin main
+\end{lstlisting}
+
+\chapter{Conclusion}
+\textbf{Django ConceptLab Portal} successfully fulfills the teacher's lab requirement in a direct and structured way. The project covers requests and responses, form data handling, sessions, cookies, routing, middleware, templating, database integration, relational vs NoSQL-style design, CRUD, ORM, authentication, authorization, logging, error handling, and security.
+
+The final project and this report were both rewritten to align more closely with the teacher's expected submission format while still being personalized for Aditya Kumar Shah.
+
+\chapter{Appendix: Important Files Included in Submission}
+\begin{itemize}
+    \item \texttt{conceptlab/settings.py}
+    \item \texttt{conceptlab/urls.py}
+    \item \texttt{portal/models.py}
+    \item \texttt{portal/forms.py}
+    \item \texttt{portal/views.py}
+    \item \texttt{portal/urls.py}
+    \item \texttt{portal/middleware.py}
+    \item \texttt{portal/tests.py}
+    \item \texttt{templates/base.html}
+    \item \texttt{templates/portal/home.html}
+    \item \texttt{templates/portal/concepts.html}
+    \item \texttt{templates/registration/login.html}
+    \item \texttt{static/css/site.css}
+    \item \texttt{docs/screenshots/}
+    \item \texttt{README.md}
+\end{itemize}
+
+\end{document}

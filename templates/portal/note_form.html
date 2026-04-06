@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Edit Note{% else %}Add Note{% endif %} | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <article class="card form-card">
+        <p class="eyebrow">Student Notes</p>
+        <h2>{% if object %}Update Study Note{% else %}Create Study Note{% endif %}</h2>
+        <p>This form stores structured fields in relational columns and flexible preferences in a JSONField.</p>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="action-row">
+                <button type="submit" class="primary-button">Save Note</button>
+                <a class="secondary-button" href="{% url 'portal:notes' %}">Cancel</a>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}My Notes | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <div>
+        <p class="eyebrow">Authenticated CRUD</p>
+        <h2>My Study Notes</h2>
+    </div>
+    <a class="primary-button" href="{% url 'portal:note_add' %}">Add Note</a>
+</section>
+
+<section class="grid two-column">
+    {% for note in notes %}
+        <article class="card">
+            <p class="eyebrow">{{ note.course.code }} | {{ note.priority|title }}</p>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content }}</p>
+            <div class="meta-list">
+                <span><strong>Study Mode:</strong> {{ note.extra_data.study_mode|default:"solo-review" }}</span>
+                <span><strong>Saved By:</strong> {{ note.extra_data.saved_from|default:"manual" }}</span>
+            </div>
+            <div class="action-row">
+                <a class="secondary-button" href="{% url 'portal:note_edit' note.pk %}">Edit</a>
+                <a class="secondary-button danger" href="{% url 'portal:note_delete' note.pk %}">Delete</a>
+            </div>
+        </article>
+    {% empty %}
+        <article class="card empty-state">
+            <h3>No notes available</h3>
+            <p>Create a note to demonstrate Create, Read, Update, and Delete operations with ownership checks.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

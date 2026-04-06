@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Error Demo | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <article class="card form-card">
+        <p class="eyebrow">Middleware Error Handling</p>
+        <h2>Friendly Error Page</h2>
+        <p>The custom middleware intercepted an unhandled exception and rendered this response instead of a raw traceback.</p>
+        <div class="list-stack">
+            <div class="data-preview">
+                <strong>Path</strong>
+                <span>{{ path }}</span>
+            </div>
+            <div class="data-preview">
+                <strong>Error Message</strong>
+                <span>{{ error_message }}</span>
+            </div>
+        </div>
+        <a class="primary-button" href="{% url 'portal:home' %}">Return to Dashboard</a>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Edit Course{% else %}Add Course{% endif %} | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <article class="card form-card">
+        <p class="eyebrow">Course CRUD</p>
+        <h2>{% if object %}Update Course{% else %}Create Course{% endif %}</h2>
+        <p>Faculty access demonstrates authorization with Django permissions and model-backed forms.</p>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="action-row">
+                <button type="submit" class="primary-button">Save Course</button>
+                <a class="secondary-button" href="{% url 'portal:home' %}">Cancel</a>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Database Concepts | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="grid two-column">
+    <article class="card">
+        <p class="eyebrow">Relational Database</p>
+        <h2>Relational Database with ORM</h2>
+        <ul class="feature-list">
+            <li><strong>Department</strong> has many <strong>Course</strong> records through a foreign key.</li>
+            <li><strong>Enrollment</strong> connects students and courses in a relational structure.</li>
+            <li>Django ORM queries use <code>select_related</code>, <code>prefetch_related</code>, and annotations.</li>
+        </ul>
+        <div class="list-stack">
+            {% for course in relational_courses %}
+                <div class="data-preview">
+                    <strong>{{ course.code }} - {{ course.title }}</strong>
+                    <span>{{ course.department.name }} | {{ course.enrollments.count }} enrollment(s)</span>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="card">
+        <p class="eyebrow">NoSQL Style Data</p>
+        <h2>NoSQL-Style Flexible Metadata</h2>
+        <ul class="feature-list">
+            <li><strong>Course.tags</strong> stores a variable list of course labels.</li>
+            <li><strong>StudentNote.extra_data</strong> stores semi-structured study preferences.</li>
+            <li><strong>VisitLog.metadata</strong> keeps flexible request details from middleware.</li>
+        </ul>
+        <div class="list-stack">
+            {% for note in flexible_notes %}
+                <div class="data-preview">
+                    <strong>{{ note.title }}</strong>
+                    <span>{{ note.extra_data }}</span>
+                </div>
+            {% empty %}
+                <p>No note metadata yet.</p>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+<section class="grid two-column">
+    <article class="card">
+        <p class="eyebrow">MVC / MVT Mapping</p>
+        <h2>MVC / MVT Mapping for This Project</h2>
+        <div class="list-stack">
+            <div class="data-preview">
+                <strong>Model</strong>
+                <span>Department, Course, Enrollment, StudentNote, and VisitLog define the data layer.</span>
+            </div>
+            <div class="data-preview">
+                <strong>View / Controller Logic</strong>
+                <span>URL routes connect requests to Python views that process data and build responses.</span>
+            </div>
+            <div class="data-preview">
+                <strong>Template</strong>
+                <span>Reusable HTML templates render the dashboard, notes, concepts page, login, and error screens.</span>
+            </div>
+        </div>
+    </article>
+
+    <article class="card">
+        <p class="eyebrow">Middleware Data</p>
+        <h2>Recent VisitLog Entries</h2>
+        <div class="list-stack">
+            {% for log in recent_logs %}
+                <div class="data-preview">
+                    <strong>{{ log.path }}</strong>
+                    <span>{{ log.metadata }}</span>
+                </div>
+            {% empty %}
+                <p>Visit a few pages first so the middleware can store records.</p>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

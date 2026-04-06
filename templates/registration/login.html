@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Django ConceptLab Portal{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <article class="card form-card">
+        <p class="eyebrow">Authentication</p>
+        <h2>Login</h2>
+        <p>Use the seeded accounts to test authentication, authorization, and session-based login flow.</p>
+        <div class="list-stack">
+            <div class="data-preview">
+                <strong>Faculty Account</strong>
+                <span>faculty / faculty123</span>
+            </div>
+            <div class="data-preview">
+                <strong>Student Account</strong>
+                <span>aditya / aditya123</span>
+            </div>
+        </div>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="primary-button">Sign In</button>
+        </form>
+    </article>
+</section>
+{% endblock %}

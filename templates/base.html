@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ request.COOKIES.theme|default:'classic' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django ConceptLab Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <section class="brand-panel">
+                <div class="brand-row">
+                    <div class="brand-copy">
+                        <a class="brand-mark" href="{% url 'portal:home' %}">DCL</a>
+                        <div>
+                            <p class="eyebrow">Django Lab Demonstration Project</p>
+                            <h1>Django ConceptLab Portal</h1>
+                            <p class="lead">
+                                A requirement-focused Django application prepared to demonstrate requests and responses,
+                                form handling, sessions, routing, middleware, templating, ORM, CRUD,
+                                authentication, authorization, logging, error handling, and security.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <p class="section-label">Submission Details</p>
+                        <strong>Aditya Kumar Shah</strong>
+                        <span>Roll No. 080BCT011</span>
+                        <span>Personalized lab submission</span>
+                    </div>
+                </div>
+
+                <div class="hero-chips">
+                    <span>Requests & Responses</span>
+                    <span>Sessions & Cookies</span>
+                    <span>Routing & Templates</span>
+                    <span>CRUD & ORM</span>
+                    <span>Authentication</span>
+                    <span>Security Middleware</span>
+                </div>
+            </section>
+
+            <nav class="site-nav">
+                <a class="{% if request.path == '/' %}active{% endif %}" href="{% url 'portal:home' %}">Dashboard</a>
+                <a class="{% if request.path == '/concepts/database/' %}active{% endif %}" href="{% url 'portal:database_concepts' %}">Database Concepts</a>
+                {% if user.is_authenticated %}
+                    <a class="{% if request.path == '/notes/' or '/notes/' in request.path %}active{% endif %}" href="{% url 'portal:notes' %}">My Notes</a>
+                {% endif %}
+                <a href="{% url 'portal:status_api' %}">JSON Status</a>
+                <a class="{% if request.path == '/cause-error/' %}active{% endif %}" href="{% url 'portal:cause_error' %}">Error Demo</a>
+                <a href="/admin/">Admin</a>
+                {% if user.is_authenticated %}
+                    <span class="nav-user">{{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-button">Logout</button>
+                    </form>
+                {% else %}
+                    <a class="nav-button" href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="page-shell">
+            {% if messages %}
+                <section class="message-stack">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer-bar">
+            <span>Django ConceptLab Portal</span>
+            <span>Prepared for Django lab submission by Aditya Kumar Shah</span>
+        </footer>
+    </div>
+</body>
+</html>
